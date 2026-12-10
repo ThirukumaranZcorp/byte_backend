@@ -19,10 +19,29 @@ class Api::V1::CertificatesController < ApplicationController
 
 
     def show_details
-    user_details = User.where.not(role: 1)
-    render json: user_details, status: :ok
-    end
+      unless @current_user&.role == 1
+        return render json: { error: 'Access denied' },
+                      status: :forbidden
+      end
 
+      user_details = User.where.not(role: 1)
+
+      render json: user_details.as_json(
+        only: [
+          :id,
+          :name,
+          :email,
+          :currency,
+          :contribution_amount,
+          :start_date,
+          :end_date,
+          :issuance_date,
+          :payout_day,
+          :certificate_id,
+          :role
+        ]
+      ), status: :ok
+    end
 
     # def user_details
     #     puts current_user.id.inspect
