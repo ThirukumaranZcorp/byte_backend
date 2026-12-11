@@ -30,6 +30,7 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       post "users/forgot_password", to: "users#forgot_password"
+      post "users/reset_password", to: "users#reset_password"
       post "users/change_password", to: "users#change_password"
       # resources :payment_details, only: [:create, :index, :show]
       # resource :certificate, only: [:show]
