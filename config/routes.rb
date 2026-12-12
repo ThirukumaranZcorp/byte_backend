@@ -43,6 +43,7 @@ Rails.application.routes.draw do
       get '/show_details', to: 'certificates#show_details'
       get '/user_details', to: 'certificates#user_details'
       resources :transactions, only: [:show]
+      post "transactions/:id/next_page", to: "transactions#create_next_page"
       post "upload_transactions/:id", to: "transactions#upload"
       get 'profile', to: 'profiles#show'
       patch 'profile', to: 'profiles#update'
